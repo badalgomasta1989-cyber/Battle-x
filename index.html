@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="description" content="GT Battle - Free Fire Tournament & Esports App">
+    
+    <title>GT Battle - FFF Tournament</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- PWA Manifest (PLACEHOLDER: Create your manifest.json) -->
+    <!-- <link rel="manifest" href="manifest.json"> -->
+    
+    <!-- Favicon (PLACEHOLDER: Add your app icon) -->
+    <!-- <link rel="icon" type="image/png" href="assets/logo.png"> -->
+</head>
+<body>
+
+    <!-- ==================== LOADING SCREEN ==================== -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">GT</div>
+        <div class="loading-text">GT BATTLE</div>
+        <div class="loading-bar">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header">
+        <div class="header-left">
+            <!-- PLACEHOLDER: Replace with your app logo image -->
+            <div class="app-logo">GT</div>
+            <div class="app-title">GT BATTLE</div>
+        </div>
+        <div class="header-right">
+            <div class="coin-badge">
+                <i class="fas fa-coins"></i>
+                <span id="userCoins">2,450</span>
+            </div>
+            <button class="notification-btn" onclick="showNotifications()" aria-label="Notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+        
+        <!-- Hero Banner with Image Tagging -->
+        <div class="hero-banner tagged-image">
+            <!-- PLACEHOLDER: Replace src with your tournament banner image -->
+            <!-- Recommended: 800x400px, gaming/esports themed -->
+            <img src="assets/banners/hero-banner.jpg" 
+                 alt="Grand Championship Tournament" 
+                 onerror="this.src='https://via.placeholder.com/800x400/1a1a28/ff6b00?text=Tournament+Banner'">
+            <div class="hero-overlay">
+                <span class="hero-tag"><i class="fas fa-fire"></i> Live Tournament</span>
+                <h1 class="hero-title">Grand Championship</h1>
+                <p class="hero-subtitle">Compete & Win Big Rewards</p>
+            </div>
+            <!-- IMAGE TAGS: Position these absolutely over the image -->
+            <!-- PLACEHOLDER: Adjust positions based on your image content -->
+            <span class="image-tag" style="top: 20%; left: 10%;">Solo</span>
+            <span class="image-tag" style="top: 30%; right: 15%;">Squad</span>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-trophy"></i></div>
+                <div class="stat-value" id="totalTournaments">156</div>
+                <div class="stat-label">Tournaments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cyan"><i class="fas fa-users"></i></div>
+                <div class="stat-value" id="totalPlayers">12.5K</div>
+                <div class="stat-label">Players</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon gold"><i class="fas fa-gift"></i></div>
+                <div class="stat-value" id="totalPrizes">₹50K</div>
+                <div class="stat-label">Prizes</div>
+            </div>
+        </div>
+
+        <!-- ==================== ADVERTISEMENT BANNER 1 ==================== -->
+        <!-- PLACEHOLDER: Insert your ad code here (Google AdSense, AdMob, etc.) -->
+        <div class="ad-banner" id="adBanner1">
+            <!-- Example: Google AdSense -->
+            <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="XXXXXXXX" data-ad-format="auto"></ins> -->
+            
+            <!-- Fallback placeholder -->
+            <img src="assets/ads/ad-placeholder-1.jpg" 
+                 alt="Advertisement" 
+                 onerror="this.style.display='none'">
+            <span class="ad-fallback"><i class="fas fa-ad"></i> Advertisement Space</span>
+            <span class="ad-label">AD</span>
+        </div>
+
+        <!-- Live Tournaments Section -->
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-fire"></i> Live Tournaments</h2>
+            <a href="#" class="see-all" onclick="showToast('View all tournaments', 'info'); return false;">
+                See All <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+
+        <div class="tournaments-grid" id="liveTournaments">
+            <!-- Tournament Card 1 -->
+            <article class="tournament-card">
+                <div class="tournament-banner tagged-image">
+                    <!-- PLACEHOLDER: Tournament thumbnail image (600x300px recommended) -->
+                    <img src="assets/tournaments/solo-rush.jpg" 
+                         alt="Solo Rush Championship"
+                         onerror="this.src='https://via.placeholder.com/600x300/12121a/ff6b00?text=Solo+Rush'">
+                    <div class="tournament-banner-overlay"></div>
+                    <span class="tournament-status status-live">
+                        <i class="fas fa-circle" style="font-size:6px"></i> Live
+                    </span>
+                    <div class="tournament-prize">
+                        <i class="fas fa-trophy"></i> ₹5,000
+                    </div>
+                    <!-- Image Tag -->
+                    <span class="image-tag" style="bottom: 15%; left: 10%;">Solo</span>
+                </div>
+                <div class="tournament-info">
+                    <h3 class="tournament-name">Solo Rush Championship</h3>
+                    <div class="tournament-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 2h 30m left</span>
+                        <span class="meta-item"><i class="fas fa-users"></i> 45/100</span>
+                        <span class="meta-item"><i class="fas fa-map"></i> Bermuda</span>
+                    </div>
+                    <div class="tournament-footer">
+                        <div class="entry-fee">
+                            <span class="entry-fee-label">Entry Fee</span>
+                            <span class="entry-fee-value">₹50</span>
+                        </div>
+                        <button class="join-btn" onclick="joinTournament('Solo Rush Championship', 50)">
+                            Join Now
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tournament Card 2 -->
+            <article class="tournament-card">
+                <div class="tournament-banner tagged-image">
+                    <img src="assets/tournaments/squad-battle.jpg" 
+                         alt="Squad Battle Arena"
+                         onerror="this.src='https://via.placeholder.com/600x300/12121a/00d4ff?text=Squad+Battle'">
+                    <div class="tournament-banner-overlay"></div>
+                    <span class="tournament-status status-live">
+                        <i class="fas fa-circle" style="font-size:6px"></i> Live
+                    </span>
+                    <div class="tournament-prize">
+                        <i class="fas fa-trophy"></i> ₹10,000
+                    </div>
+                    <span class="image-tag" style="bottom: 15%; left: 10%;">Squad</span>
+                </div>
+                <div class="tournament-info">
+                    <h3 class="tournament-name">Squad Battle Arena</h3>
+                    <div class="tournament-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 5h left</span>
+                        <span class="meta-item"><i class="fas fa-users"></i> 28/50</span>
+                        <span class="meta-item"><i class="fas fa-map"></i> Kalahari</span>
+                    </div>
+                    <div class="tournament-footer">
+                        <div class="entry-fee">
+                            <span class="entry-fee-label">Entry Fee</span>
+                            <span class="entry-fee-value">₹100</span>
+                        </div>
+                        <button class="join-btn" onclick="joinTournament('Squad Battle Arena', 100)">
+                            Join Now
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Upcoming Tournaments (Horizontal Scroll) -->
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Upcoming</h2>
+            <a href="#" class="see-all" onclick="showToast('View all upcoming', 'info'); return false;">
+                See All <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+
+        <div class="horizontal-scroll" id="upcomingTournaments">
+            <div class="scroll-card">
+                <article class="tournament-card">
+                    <div class="tournament-banner tagged-image" style="height: 120px;">
+                        <img src="assets/tournaments/daily-clash.jpg" 
+                             alt="Daily Clash"
+                             onerror="this.src='https://via.placeholder.com/400x200/12121a/ffd700?text=Daily+Clash'">
+                        <div class="tournament-banner-overlay"></div>
+                        <span class="tournament-status status-upcoming">Upcoming</span>
+                        <div class="tournament-prize"><i class="fas fa-trophy"></i> ₹2,000</div>
+                    </div>
+                    <div class="tournament-info" style="padding: 12px;">
+                        <h3 class="tournament-name" style="font-size: 13px;">Daily Clash</h3>
+                        <div class="tournament-footer" style="padding-top: 8px;">
+                            <div class="entry-fee">
+                                <span class="entry-fee-label">Entry</span>
+                                <span class="entry-fee-value" style="font-size: 14px;">₹20</span>
+                            </div>
+                            <button class="join-btn" style="padding: 8px 16px; font-size: 12px;" 
+                                    onclick="joinTournament('Daily Clash', 20)">Register</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="scroll-card">
+                <article class="tournament-card">
+                    <div class="tournament-banner tagged-image" style="height: 120px;">
+                        <img src="assets/tournaments/weekend-war.jpg" 
+                             alt="Weekend War"
+                             onerror="this.src='https://via.placeholder.com/400x200/12121a/ff6b00?text=Weekend+War'">
+                        <div class="tournament-banner-overlay"></div>
+                        <span class="tournament-status status-upcoming">Upcoming</span>
+                        <div class="tournament-prize"><i class="fas fa-trophy"></i> ₹15,000</div>
+                    </div>
+                    <div class="tournament-info" style="padding: 12px;">
+                        <h3 class="tournament-name" style="font-size: 13px;">Weekend War</h3>
+                        <div class="tournament-footer" style="padding-top: 8px;">
+                            <div class="entry-fee">
+                                <span class="entry-fee-label">Entry</span>
+                                <span class="entry-fee-value" style="font-size: 14px;">₹150</span>
+                            </div>
+                            <button class="join-btn" style="padding: 8px 16px; font-size: 12px;" 
+                                    onclick="joinTournament('Weekend War', 150)">Register</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="scroll-card">
+                <article class="tournament-card">
+                    <div class="tournament-banner tagged-image" style="height: 120px;">
+                        <img src="assets/tournaments/pro-league.jpg" 
+                             alt="Pro League"
+                             onerror="this.src='https://via.placeholder.com/400x200/12121a/00d4ff?text=Pro+League'">
+                        <div class="tournament-banner-overlay"></div>
+                        <span class="tournament-status status-upcoming">Upcoming</span>
+                        <div class="tournament-prize"><i class="fas fa-trophy"></i> ₹25,000</div>
+                    </div>
+                    <div class="tournament-info" style="padding: 12px;">
+                        <h3 class="tournament-name" style="font-size: 13px;">Pro League S3</h3>
+                        <div class="tournament-footer" style="padding-top: 8px;">
+                            <div class="entry-fee">
+                                <span class="entry-fee-label">Entry</span>
+                                <span class="entry-fee-value" style="font-size: 14px;">₹200</span>
+                            </div>
+                            <button class="join-btn" style="padding: 8px 16px; font-size: 12px;" 
+                                    onclick="joinTournament('Pro League S3', 200)">Register</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== ADVERTISEMENT BANNER 2 ==================== -->
+        <div class="ad-banner" id="adBanner2">
+            <!-- PLACEHOLDER: Insert your advertisement code here -->
+            <img src="assets/ads/ad-placeholder-2.jpg" 
+                 alt="Advertisement" 
+                 onerror="this.style.display='none'">
+            <span class="ad-fallback"><i class="fas fa-ad"></i> Advertisement Space</span>
+            <span class="ad-label">AD</span>
+        </div>
+
+        <!-- Recent Winners -->
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-crown"></i> Recent Winners</h2>
+            <a href="#" class="see-all" onclick="showToast('View all winners', 'info'); return false;">
+                See All <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+
+        <div class="tournaments-grid" style="gap: 8px;">
+            <div class="winner-card">
+                <div class="winner-rank rank-1">1</div>
+                <!-- PLACEHOLDER: Winner avatar image (100x100px) -->
+                <img src="assets/avatars/winner-1.jpg" 
+                     alt="ProGamer_X" 
+                     class="winner-avatar"
+                     onerror="this.src='https://via.placeholder.com/100/ffd700/1a1200?text=1st'">
+                <div class="winner-info">
+                    <div class="winner-name">ProGamer_X</div>
+                    <div class="winner-prize"><i class="fas fa-trophy"></i> ₹5,000</div>
+                    <div class="winner-tournament">Solo Rush Championship</div>
+                </div>
+            </div>
+
+            <div class="winner-card">
+                <div class="winner-rank rank-2">2</div>
+                <img src="assets/avatars/winner-2.jpg" 
+                     alt="Elite_Sniper" 
+                     class="winner-avatar"
+                     onerror="this.src='https://via.placeholder.com/100/c0c0c0/1a1a1a?text=2nd'">
+                <div class="winner-info">
+                    <div class="winner-name">Elite_Sniper</div>
+                    <div class="winner-prize"><i class="fas fa-trophy"></i> ₹3,000</div>
+                    <div class="winner-tournament">Solo Rush Championship</div>
+                </div>
+            </div>
+
+            <div class="winner-card">
+                <div class="winner-rank rank-3">3</div>
+                <img src="assets/avatars/winner-3.jpg" 
+                     alt="FireStorm_99" 
+                     class="winner-avatar"
+                     onerror="this.src='https://via.placeholder.com/100/cd7f32/1a0f00?text=3rd'">
+                <div class="winner-info">
+                    <div class="winner-name">FireStorm_99</div>
+                    <div class="winner-prize"><i class="fas fa-trophy"></i> ₹2,000</div>
+                    <div class="winner-tournament">Solo Rush Championship</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SOCIAL MEDIA LINKS ==================== -->
+        <div class="social-section">
+            <h2 class="section-title"><i class="fas fa-share-alt"></i> Connect With Us</h2>
+            <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">
+                Join our community for updates & support
+            </p>
+            
+            <div class="social-grid">
+                <!-- PLACEHOLDER: Replace href with your WhatsApp group link -->
+                <!-- Format: https://wa.me/PHONE_NUMBER or https://chat.whatsapp.com/INVITE_CODE -->
+                <a href="https://wa.me/YOUR_PHONE_NUMBER" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-btn whatsapp"
+                   onclick="trackEvent('social_click', { platform: 'whatsapp' })">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+
+                <!-- PLACEHOLDER: Replace href with your Facebook page link -->
+                <a href="https://facebook.com/YOUR_PAGE_NAME" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-btn facebook"
+                   onclick="trackEvent('social_click', { platform: 'facebook' })">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+
+                <!-- PLACEHOLDER: Replace href with your Instagram link -->
+                <a href="https://instagram.com/YOUR_HANDLE" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-btn instagram"
+                   onclick="trackEvent('social_click', { platform: 'instagram' })">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+
+                <!-- PLACEHOLDER: Replace href with your YouTube channel link -->
+                <a href="https://youtube.com/@YOUR_CHANNEL" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-btn youtube"
+                   onclick="trackEvent('social_click', { platform: 'youtube' })">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer Spacing -->
+        <div style="height: 40px;"></div>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+        <a href="#" class="nav-item active" onclick="setActiveNav(this); return false;" aria-label="Home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="setActiveNav(this); return false;" aria-label="Tournaments">
+            <i class="fas fa-trophy"></i>
+            <span>Tournaments</span>
+        </a>
+        <a href="#" class="nav-item" onclick="setActiveNav(this); return false;" aria-label="Wallet">
+            <i class="fas fa-wallet"></i>
+            <span>Wallet</span>
+        </a>
+        <a href="#" class="nav-item" onclick="setActiveNav(this); return false;" aria-label="Profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- ==================== JOIN TOURNAMENT MODAL ==================== -->
+    <div class="modal-overlay" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="joinModalTitle">Join Tournament</h3>
+                <button class="modal-close" onclick="closeModal('joinModal')" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Tournament</label>
+                    <input type="text" class="form-input" id="modalTournamentName" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Free Fire UID</label>
+                    <input type="text" class="form-input" id="playerUID" 
+                           placeholder="Enter your Free Fire UID (min 6 digits)"
+                           maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Free Fire IGN (In-Game Name)</label>
+                    <input type="text" class="form-input" id="playerIGN" 
+                           placeholder="Enter your in-game name"
+                           maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Entry Fee</label>
+                    <input type="text" class="form-input" id="modalEntryFee" readonly 
+                           style="color: var(--accent); font-weight: 700;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('joinModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmJoin()">Confirm Join</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICATIONS MODAL ==================== -->
+    <div class="modal-overlay" id="notificationModal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="notifModalTitle">
+                    <i class="fas fa-bell" style="color: var(--primary); margin-right: 8px;"></i> 
+                    Notifications
+                </h3>
+                <button class="modal-close" onclick="closeModal('notificationModal')" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="notificationsList">
+                <!-- Notifications loaded dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    
+    <!-- ==================== ANALYTICS PLACEHOLDER ==================== -->
+    <!-- PLACEHOLDER: Add Google Analytics, Firebase, or other tracking -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script> -->
+    
+    <!-- ==================== ADS PLACEHOLDER ==================== -->
+    <!-- PLACEHOLDER: Load ad scripts (AdSense, etc.) -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+</body>
+</html>
